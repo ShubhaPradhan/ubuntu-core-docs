@@ -17,10 +17,9 @@ How Docker images can be bundled inside snaps to be deployed together with other
 
 Ship containerised applications with Ubuntu Core by building a custom image that can then be used to create bootable media and can automate deployment of a production system.
 
-
 - [Package Docker images in a snap](/how-to-guides/container-deployment/package-docker-images-in-a-snap)
-- [Build an image for Docker deployment](build-an-image-for-docker-deployment)
-
+<!-- - [Build an image for Docker deployment](build-an-image-for-docker-deployment) -->
+- {ref}`build-an-image-for-docker-deployment`
 
 ```{toctree}
 :hidden:
@@ -32,3 +31,4 @@ Run a Docker container <run-a-docker-container>
 Deploy Docker from a snap <deploy-docker-from-a-snap>
 Package Docker images in a snap <package-docker-images-in-a-snap>
 Build an image for Docker deployment <build-an-image-for-docker-deployment>
+```

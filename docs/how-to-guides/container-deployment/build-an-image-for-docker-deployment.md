@@ -1,4 +1,5 @@
-(how-to-guides-container-deployment-build-an-image-for-docker-deployment)=
+(build-an-image-for-docker-deployment)=
+
 # Build an image for Docker deployment
 
 Ubuntu Core runs applications as snaps, and running the Docker Engine as a snap is no exception.
@@ -38,12 +39,12 @@ Read the [gadget snaps documentation](https://snapcraft.io/docs/the-gadget-snap)
 
 ```yaml
 connections:
-    # Needed to communicate with Docker over the Unix socket
-    - slot: sLCsFAO8PKM5Z0fAKNszUOX0YASjQfeZ:docker-daemon
-      plug: <companion snap id>:docker
-    # Needed to use the docker CLI
-    - slot: sLCsFAO8PKM5Z0fAKNszUOX0YASjQfeZ:docker-executables
-      plug: <companion snap id>:docker-executables
+  # Needed to communicate with Docker over the Unix socket
+  - slot: sLCsFAO8PKM5Z0fAKNszUOX0YASjQfeZ:docker-daemon
+    plug: <companion snap id>:docker
+  # Needed to use the docker CLI
+  - slot: sLCsFAO8PKM5Z0fAKNszUOX0YASjQfeZ:docker-executables
+    plug: <companion snap id>:docker-executables
 ```
 
 Container configuration can be passed on to the companion snap, via [snap configuration options](https://snapcraft.io/docs/adding-snap-configuration). To set such configurations in the Ubuntu Core image, add them to the same `gadget.yaml` file, under `defaults`:
@@ -58,12 +59,11 @@ Finally, replace the default gadget snap listed in the model assertion with the 
 
 ```json
 {
-    "name": "<custom-gadget>",
-    "type": "gadget",
-    "default-channel": "<channel>",
-    "id": "<gadget snap id>"
+  "name": "<custom-gadget>",
+  "type": "gadget",
+  "default-channel": "<channel>",
+  "id": "<gadget snap id>"
 }
 ```
 
 Omit `default-channel` and `id` if you want to [build the image using a custom gadget snap](/how-to-guides/image-creation/add-custom-snaps) that hasn't been uploaded to a store.
-
